@@ -72,7 +72,7 @@ oauth2/
 
 ## Contributing
 
-See [CONTRIBUTING.md](.github/CONTRIBUTING.md). Pull requests target **`main`**.
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md). Pull requests target **`main`**, from a branch of this repository rather than a fork.
 
 ## License
 

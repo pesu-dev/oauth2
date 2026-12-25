@@ -23,6 +23,33 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  pr_source_checker:
+    name: PR source checker
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate PR origin
+        env:
+          SOURCE_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          SOURCE_BRANCH: ${{ github.event.pull_request.head.ref }}
+          TARGET_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          echo "PR source: ${SOURCE_REPO:-deleted repository}, branch ${SOURCE_BRANCH}"
+
+          if [ "${SOURCE_REPO}" != "${TARGET_REPO}" ]; then
+            echo "❌ PR comes from the fork ${SOURCE_REPO:-(deleted)}. Forks are not accepted: push your branch to ${TARGET_REPO} and open the PR from there. Pushing needs write access; .github/CONTRIBUTING.md says how to get it."
+            exit 1
+          fi
+
+          if [ "${SOURCE_BRANCH}" = "main" ]; then
+            echo "❌ PR cannot come from the 'main' branch. Create a branch for your change."
+            exit 1
+          fi
+
+          echo "✅ PR comes from a branch of ${TARGET_REPO}."
+
   package_checks:
     name: Package checks & Typecheck
     runs-on: ubuntu-latest
@@ -151,6 +178,7 @@ jobs:
   greenlight:
     name: Greenlight - CI checks
     needs:
+      - pr_source_checker
       - package_checks
       - unit_tests
       - integration_tests
@@ -162,6 +190,7 @@ jobs:
       - name: Collect CI check statuses
         env:
           CHECK_RESULTS: >-
+            pr_source_checker=${{ needs.pr_source_checker.result }}
             package_checks=${{ needs.package_checks.result }}
             unit_tests=${{ needs.unit_tests.result }}
             integration_tests=${{ needs.integration_tests.result }}

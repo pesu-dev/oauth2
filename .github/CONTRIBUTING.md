@@ -4,13 +4,22 @@ Thank you for contributing to the unofficial PESU OAuth2 authorization server.
 
 ## Workflow
 
-1. Clone the repository (or fork and clone your fork).
-2. Create a branch: `(github-username)/feature-description`.
+1. Clone this repository. Forks are not accepted: CI fails a pull request from one.
+2. Create a branch from the latest `main`: `(github-username)/feature-description`.
 3. Make changes; keep commits focused and descriptive.
 4. Bump `version` in `package.json` (`pnpm version patch`, `minor`, or `major`). CI enforces that every PR strictly advances the version beyond `origin/main`.
-5. Open a pull request against **`main`** (not a `dev` branch).
+5. Push your branch to this repository and open a pull request from it against **`main`** (not a `dev` branch).
 6. Ensure CI passes (Typecheck, ESLint, Vitest, Next.js build on PRs).
 7. Address review feedback.
+
+Pushing a branch needs write access. To get it, ask a maintainer in the `#pesu-dev` channel on the [PESU Discord](https://discord.gg/eZ3uFs2) to add you to the developer team. Everyone pushes to the same repository, so push only to your own branches.
+
+If your clone is of a fork, point it at this repository:
+
+```bash
+git remote set-url origin https://github.com/pesu-dev/oauth2.git
+git fetch origin
+```
 
 ## Development setup
 
