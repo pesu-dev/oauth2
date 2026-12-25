@@ -30,7 +30,7 @@
 
 ## Checklist
 
-- [ ] Targets **`main`**
+- [ ] Targets **`main`**, from a branch of this repository (not a fork)
 - [ ] Bumped `version` in `package.json` (`pnpm version patch|minor|major`)
 - [ ] Follows [CONTRIBUTING.md](.github/CONTRIBUTING.md)
 - [ ] No secrets or credentials committed
