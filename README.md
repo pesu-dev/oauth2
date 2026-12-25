@@ -24,6 +24,7 @@ This project is **not affiliated with PESU University or PESU Academy**. Use at 
 **Prerequisites:** Node.js 22+, [pnpm](https://pnpm.io/), Docker (for the local MongoDB).
 
 ```bash
+git clone https://github.com/pesu-dev/oauth2.git
 cd oauth2
 cp .env.example .env   # fill SESSION_SECRET, VAULT_MASTER_KEY, etc.
 pnpm install
@@ -65,7 +66,7 @@ oauth2/
     lib/             # Core engines (OIDC, Academy client, crypto, db models)
     proxy.ts         # Edge routing and security proxy
   tests/             # Unit tests (Vitest)
-  .agents/           # Curated agent skills
+  .agents/           # Agent skills (submodule: pesu-dev/skills)
   .githooks/         # Git hooks (install via .githooks/install.sh)
   .github/           # CI, staging deploy, prod promote
 ```
@@ -73,6 +74,8 @@ oauth2/
 ## Contributing
 
 See [CONTRIBUTING.md](.github/CONTRIBUTING.md). Pull requests target **`main`**, from a branch of this repository rather than a fork.
+
+Coding agents find their instructions in `AGENTS.md`, which comes from a submodule. See [Coding agents](.github/CONTRIBUTING.md#coding-agents).
 
 ## License
 

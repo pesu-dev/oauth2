@@ -4,9 +4,19 @@
 
 Enforces that `package.json` has a strictly bumped SemVer version relative to the base branch or previous commit.
 Used by CI checks on pull requests, merge queue runs, and pushes to `main`.
+A change that only touches `.agents/` and `.github/agents/` needs no bump: none of that is deployed.
 
 ```bash
 node scripts/check_version_bump.mjs
+```
+
+## `sync_agents.mjs`
+
+Generates the GitHub Copilot custom agents in `.github/agents/` from the roles in the `.agents/pesudev-skills` submodule.
+With `--check` it only reports differences and fails if there are any, as CI does.
+
+```bash
+node scripts/sync_agents.mjs
 ```
 
 ## `seed_admin.mjs`

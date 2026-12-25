@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     "legacy/**",
     "scratch/**",
     "coverage/**",
+    // The agent skills are another repository, pesu-dev/skills
+    ".agents/**",
   ]),
 ]);
 
