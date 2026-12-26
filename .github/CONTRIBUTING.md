@@ -4,10 +4,10 @@ Thank you for contributing to the unofficial PESU OAuth2 authorization server.
 
 ## Workflow
 
-1. Clone this repository. Forks are not accepted: CI fails a pull request from one.
+1. Clone this repository, with `--recurse-submodules` if you work with a coding agent. Forks are not accepted: CI fails a pull request from one.
 2. Create a branch from the latest `main`: `(github-username)/feature-description`.
 3. Make changes; keep commits focused and descriptive.
-4. Bump `version` in `package.json` (`pnpm version patch`, `minor`, or `major`). CI enforces that every PR strictly advances the version beyond `origin/main`.
+4. Bump `version` in `package.json` (`pnpm version patch`, `minor`, or `major`). CI enforces that every PR strictly advances the version beyond `origin/main`. Only the automatic updates of the agent skills are exempt.
 5. Push your branch to this repository and open a pull request from it against **`main`** (not a `dev` branch).
 6. Ensure CI passes (Typecheck, ESLint, Vitest, Next.js build on PRs).
 7. Address review feedback.
@@ -49,9 +49,19 @@ pnpm dev
 ```bash
 pnpm lint          # Run ESLint
 pnpm typecheck     # Typecheck with TypeScript
-pnpm test          # Run Vitest test suite
+pnpm test:unit     # Run Vitest unit test suite
+pnpm test:integration  # Run integration tests (requires Docker)
 pnpm build         # Build standalone production container
 ```
+
+## Coding agents
+
+The instructions, skills, and roles for coding agents come from [pesu-dev/skills](https://github.com/pesu-dev/skills), a git submodule at `.agents/pesudev-skills`. If you cloned without `--recurse-submodules`, run `git submodule update --init`. Run it after a `git pull` that moves the submodule, too.
+
+- Do not edit `AGENTS.md`, `.agents/`, or `.claude/` here. Open a pull request in pesu-dev/skills instead.
+- A change there reaches this repository through a pull request that opens by itself and merges itself once CI passes ([`update_skills.yml`](workflows/update_skills.yml)).
+- Do not edit `.github/agents/` by hand. `node scripts/sync_agents.mjs` generates it from the roles.
+- You are responsible for what an agent writes for you. Read the diff and test it before you open the pull request.
 
 ## What to work on
 
@@ -94,7 +104,6 @@ Report vulnerabilities per [SECURITY.md](SECURITY.md). Do not open public issues
 - TypeScript 5+, strict type annotations, ESLint for linting
 - Next.js 16+ App Router and React 19 conventions
 - Unit tests via Vitest for new behavior
-- Follow curated agent rules in [`.agents/rules/`](../.agents/rules/) (style/security). Repo stack, commands, and product contract follow [`AGENTS.md`](../AGENTS.md).
 
 ## License
 

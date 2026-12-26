@@ -58,6 +58,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 2
+          # The agent skills, for the check that the Copilot agents match them
+          submodules: true
 
       - name: Install pnpm
         uses: pnpm/action-setup@v6.1.0
@@ -74,6 +76,9 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
           BEFORE_SHA: ${{ github.event.before }}
+
+      - name: Check that the Copilot agents match the agent skills
+        run: node scripts/sync_agents.mjs --check
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile

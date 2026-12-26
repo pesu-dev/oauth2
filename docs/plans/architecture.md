@@ -483,4 +483,4 @@ When filing formal ADRs outside this document: ask before creating `docs/adr/`.
 
 ## Harness note
 
-Curated skills live under `.cursor/skills/` (Apple-design, living-docs, TDD, etc.). This document remains historical product context only.
+The agent skills live in [pesu-dev/skills](https://github.com/pesu-dev/skills), mounted at `.agents/pesudev-skills`. The first ones (Apple-design, living-docs, TDD, etc.) were removed. This document remains historical product context only.

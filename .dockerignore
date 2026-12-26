@@ -5,6 +5,8 @@ node_modules
 legacy
 .git
 .github
+.agents
+.claude
 .env*
 tests
 vitest.config.ts

@@ -48,7 +48,7 @@ Database name **`oauth2`** on both (not `discord`). **Auth: self-managed CUSTOME
 
 **OIDC, Mongo, dispatcher client, admin queue, HTML shells — Python** (FastAPI + Jinja2, same family as `auth/`). Off-the-shelf OIDC **clients** (Auth.js, etc.) talk HTTP to us; they do not require a Node server.
 
-**v1 UI is not HTML/CSS-only.** Login, consent, errors, developer portal, and student settings ship with [Apple-design](../../.cursor/skills/apple-design/SKILL.md): instant press feedback, interruptible springs, spatial consistency, rubber-banding on sheets, `prefers-reduced-motion`. That is **static browser JS** in the Python templates (e.g. Motion), not a separate JS backend. No split frontend repo unless we later add a Netlify docs site.
+**v1 UI is not HTML/CSS-only.** Login, consent, errors, developer portal, and student settings ship with an Apple-design skill (since removed): instant press feedback, interruptible springs, spatial consistency, rubber-banding on sheets, `prefers-reduced-motion`. That is **static browser JS** in the Python templates (e.g. Motion), not a separate JS backend. No split frontend repo unless we later add a Netlify docs site.
 
 ## Design (v1, not later)
 

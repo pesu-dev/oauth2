@@ -20,7 +20,7 @@ pnpm test:coverage
 
 ## Structure
 
-Tests directly mirror the `src/` directory layout:
+Tests mirror the `src/` directory layout, apart from `tests/unit/scripts/`:
 
 - `tests/smoke.test.ts`: Integration/smoke verification (e.g., MongoDB Atlas connection).
 - `tests/integration/`: End-to-end integration tests using real `mongo:7` via [Testcontainers](https://testcontainers.com/):
@@ -91,4 +91,8 @@ Tests directly mirror the `src/` directory layout:
     - `validation/redirect-uri.test.ts`: Client redirect URI parsing, deduplication, and scheme validation.
     - `config.test.ts`: Zod configuration schema validation and fail-fast environment checks.
     - `rate-limit.test.ts`: Sliding window rate limiter accounting and key isolation.
+  - `scripts/`: Repository scripts, which count toward no coverage threshold.
+    - `check-skills-merge.test.ts`: `.github/scripts/check_skills_merge.mjs`, what an agent skills update needs to merge itself.
+    - `check-version-bump.test.ts`: `scripts/check_version_bump.mjs` in real clones of small repositories (skipped without git).
+    - `sync-agents.test.ts`: `scripts/sync_agents.mjs`, generating and checking the Copilot agents.
   - `proxy.test.ts`: Next.js Edge security headers, CORS preflight, CSRF origin checks, and route rate limits.

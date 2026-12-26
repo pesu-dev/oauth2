@@ -19,7 +19,8 @@
 
 ## Testing
 
-- [ ] Unit tests (`pnpm test`)
+- [ ] Unit tests (`pnpm test:unit`)
+- [ ] Integration tests (`pnpm test:integration`)
 - [ ] TypeScript typecheck (`pnpm typecheck`)
 - [ ] Production build (`pnpm build`)
 - [ ] Manual local run (`pnpm dev`)

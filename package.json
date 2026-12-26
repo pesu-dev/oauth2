@@ -1,6 +1,6 @@
 {
   "name": "pesu-oauth2",
-  "version": "2.3.2",
+  "version": "2.3.3",
   "type": "module",
   "private": true,
   "scripts": {

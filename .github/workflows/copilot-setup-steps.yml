@@ -1,0 +1,44 @@
+name: Copilot Setup Steps
+
+# The environment GitHub Copilot's cloud agent starts in. Copilot runs the job named copilot-setup-steps before it
+# begins work, and requires this file name. The triggers below only validate the file in CI.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    # No secrets: the agent works with a local MongoDB and values it makes up for its own .env
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          # AGENTS.md, the skills and the roles are in the pesu-dev/skills submodule
+          submodules: true
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6.1.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.0.0
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Pre-pull MongoDB for the integration tests and the local database
+        run: docker pull mongo:7
